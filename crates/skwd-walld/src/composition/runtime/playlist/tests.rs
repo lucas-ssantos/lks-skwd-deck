@@ -123,6 +123,36 @@ fn effective_precedence() {
 }
 
 #[test]
+fn global_playlist_assignment_uses_one_shared_output_state() {
+    let assigns = vec![("*".to_string(), 1), ("DP-1".to_string(), 2)];
+    let defs = HashMap::from([
+        (
+            1,
+            Def {
+                kind: "curated".into(),
+                source: "all".into(),
+                order: Order::Shuffle,
+                dwell: Duration::from_secs(600),
+            },
+        ),
+        (
+            2,
+            Def {
+                kind: "curated".into(),
+                source: "all".into(),
+                order: Order::Shuffle,
+                dwell: Duration::from_secs(600),
+            },
+        ),
+    ]);
+
+    assert_eq!(
+        global_playlist_assignment(&assigns, &defs),
+        Some(HashMap::from([("*".to_string(), (Some(1), None))]))
+    );
+}
+
+#[test]
 fn reconcile_keeps_cursor() {
     let (_g, _root) = crate::testenv::lock();
     crate::testenv::write_config(serde_json::json!({}));

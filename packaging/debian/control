@@ -1,0 +1,14 @@
+Source: skwd-suite
+Section: x11
+Priority: optional
+Maintainer: liixini <liixini@users.noreply.github.com>
+Standards-Version: 4.7.0
+Homepage: https://github.com/liixini/skwd-wall/tree/v2
+
+Package: skwd-deck
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, init-system-helpers (>= 1.52)
+Recommends: skwd-lens, skwd-drawing-model
+Suggests: skwd-deck-steamworks, steamcmd
+Description: control daemon and tools for Skwd
+ Wallpaper control daemon, scanner, effects processor, and command-line client.

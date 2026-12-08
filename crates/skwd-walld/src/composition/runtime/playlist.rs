@@ -233,8 +233,19 @@ fn effective(assigns: &[(String, i64)], output: &str) -> Option<i64> {
 
 type Assignments = HashMap<String, (Option<i64>, Option<u64>)>;
 
+fn global_playlist_assignment(
+    assigns: &[(String, i64)],
+    defs: &HashMap<i64, Def>,
+) -> Option<Assignments> {
+    let id = assigns.iter().find(|(output, _)| output == "*").map(|(_, id)| *id)?;
+    defs.contains_key(&id).then(|| HashMap::from([("*".to_string(), (Some(id), None))]))
+}
+
 fn assignments(state: &Arc<WallState>, defs: &HashMap<i64, Def>) -> Assignments {
     let assigns = state.with_db(db::playlist_assigns).unwrap_or_default();
+    if let Some(global) = global_playlist_assignment(&assigns, defs) {
+        return global;
+    }
     let mut live = outputs::names();
     if live.is_empty() {
         live.push("*".to_string());
